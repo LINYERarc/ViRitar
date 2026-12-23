@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRITAR – Bygglovsritningar till fast pris</title>
+    <meta name="description" content="Bygglovsritningar, uppmätning, relationsritningar och förhandskoll för villor, fritidshus och små tillbyggnader. Av arkitekter, till fast pris.">
+    <meta property="og:title" content="VIRITAR – Vi ritar ditt bygglov till fast pris">
+    <meta property="og:description" content="Bygglovsritningar, uppmätning och relationsritningar av arkitekter, med tydligt pris innan vi börjar.">
+    <meta property="og:image" content="https://viritar.se/img/idre-plan1.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&display=swap">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="tab">
+    <div>
+        <a href="#kontakt">KONTAKT</a>
+        <a href="mailto:hej@viritar.se">hej@viritar.se</a>
+    </div>
+    <div class="tab-mitte"><a href="#top" aria-label="VIRITAR, till början">VIRITAR</a></div>
+    <div class="tab-rechts">
+        <a href="#tjanster">TJÄNSTER</a>
+        <a href="#referens">REFERENS</a>
+    </div>
+</header>
+
+<main id="top">
+
+    <section class="hero">
+        <h1>Vi ritar ditt bygglov – till fast pris.</h1>
+        <p>Bygglovsritningar, uppmätning och relationsritningar för villor, fritidshus och små tillbyggnader. Av arkitekter, med tydligt pris innan vi börjar.</p>
+        <div class="knappar">
+            <a class="knapp" href="#kontakt">BE OM PRIS</a>
+            <a class="knapp knapp-text" href="#tjanster">Se paketen</a>
+        </div>
+        <img src="img/idre-plan1.png" width="1127" height="974" alt="Planritning av bottenvåningen, hus i Idre Fjäll">
+        <p class="bildtext">PLAN 1 · HUS I IDRE FJÄLL, DALARNA · BYGGLOV 2022</p>
+    </section>
+
+    <section id="tjanster" class="avsnitt">
+        <h2 class="rubrik">TJÄNSTER</h2>
+        <ul class="paket">
+            <li>
+                <span class="nr">01</span>
+                <h3>Bygglovsritningar</h3>
+                <p>Plan, fasad, sektion och situationsplan, klara att lämna in till kommunen.</p>
+                <p class="pris">från 9 900 kr <span class="moms">exkl. moms</span></p>
+            </li>
+            <li>
+                <span class="nr">02</span>
+                <h3>Uppmätning</h3>
+                <p>Vi mäter upp huset på plats – underlaget för allt som kommer sedan.</p>
+                <p class="pris">från 14 900 kr <span class="moms">exkl. moms</span></p>
+            </li>
+            <li>
+                <span class="nr">03</span>
+                <h3>Relationsritningar</h3>
+                <p>Rena ritningar av huset som det står i dag, för försäljning, försäkring eller nästa projekt.</p>
+                <p class="pris">från 9 900 kr <span class="moms">exkl. moms</span></p>
+            </li>
+            <li>
+                <span class="nr">04</span>
+                <h3>Förhandskoll</h3>
+                <p>Vad får du bygga på din tomt? Vi läser detaljplanen och svarar skriftligt.</p>
+                <p class="pris">från 4 900 kr <span class="moms">exkl. moms</span></p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="avsnitt">
+        <h2 class="rubrik">SÅ GÅR DET TILL</h2>
+        <ol class="steg">
+            <li>
+                <span class="siffra" aria-hidden="true">1</span>
+                <h3>Berätta</h3>
+                <p>Skicka adress och vad du vill göra. Du får ett fast pris inom två arbetsdagar.</p>
+            </li>
+            <li>
+                <span class="siffra" aria-hidden="true">2</span>
+                <h3>Vi ritar</h3>
+                <p>Vi mäter, läser detaljplanen och tar fram ritningarna. Du får ett utkast att kommentera.</p>
+            </li>
+            <li>
+                <span class="siffra" aria-hidden="true">3</span>
+                <h3>Du söker lov</h3>
+                <p>Färdiga handlingar som PDF. Vi svarar på kommunens frågor om de har några.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section id="referens" class="avsnitt">
+        <h2 class="rubrik">REFERENS</h2>
+        <div class="referens">
+            <img src="img/idre-ute.jpg" width="1600" height="1067" loading="lazy" alt="Huset i Idre Fjäll i snö, under byggtiden">
+            <img class="plan" src="img/idre-plan2.png" width="1023" height="816" loading="lazy" alt="Planritning av övervåningen">
+            <img src="img/idre-kok.jpg" width="1000" height="1400" loading="lazy" alt="Kök och matplats med timmerväggar">
+        </div>
+        <p class="bildtext">HUS I IDRE FJÄLL · BYGGLOVSRITNINGAR, ENERGIBERÄKNING, DETALJER</p>
+    </section>
+
+    <section id="kontakt" class="avsnitt kontakt">
+        <form id="forfragan">
+            <h2>Be om fast pris</h2>
+            <label>Namn<input type="text" name="namn" autocomplete="name" required></label>
+            <label>E-post<input type="email" name="epost" autocomplete="email" required></label>
+            <label>Fastighetens adress eller beteckning<input type="text" name="adress" required></label>
+            <label>Tjänst
+                <select name="tjanst">
+                    <option>Bygglovsritningar</option>
+                    <option>Uppmätning</option>
+                    <option>Relationsritningar</option>
+                    <option>Förhandskoll</option>
+                    <option>Vet inte än</option>
+                </select>
+            </label>
+            <label>Vad vill du göra?<textarea name="beskrivning" rows="4"></textarea></label>
+            <button type="submit" class="knapp">SKICKA</button>
+            <p class="hinweis">Formuläret öppnar ditt e-postprogram med uppgifterna ifyllda. Du kan också skriva direkt till <a href="mailto:hej@viritar.se">hej@viritar.se</a>.</p>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <span>VIRITAR · <a href="mailto:hej@viritar.se">hej@viritar.se</a></span>
+    <span>Större projekt? Vi är också <a href="https://linyer.info">Linyer Arkitektur</a>.</span>
+</footer>
+
+<script>
+    // Anfrage ohne Server: öffnet eine fertige E-Mail an hej@viritar.se
+    document.getElementById('forfragan').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var amne = 'Förfrågan: ' + f.tjanst.value + ' – ' + f.adress.value;
+        var text =
+            'Namn: ' + f.namn.value + '\n' +
+            'E-post: ' + f.epost.value + '\n' +
+            'Adress/fastighet: ' + f.adress.value + '\n' +
+            'Tjänst: ' + f.tjanst.value + '\n\n' +
+            f.beskrivning.value;
+        window.location.href = 'mailto:hej@viritar.se?subject=' +
+            encodeURIComponent(amne) + '&body=' + encodeURIComponent(text);
+    });
+</script>
+
+</body>
+</html>

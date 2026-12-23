@@ -1,0 +1,198 @@
+@font-face {
+    font-family: 'TXT';
+    src: url('txt.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --rot: #e00000;
+    --text: #000;
+    --grau: #333;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+    margin: 0;
+    padding: 0 40px 64px;
+    background: #fff;
+    color: var(--text);
+    font-family: Avenir, 'Avenir Next', 'Nunito Sans', Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a { color: var(--text); }
+a:hover { color: var(--rot); }
+
+h1, h2, h3 { font-weight: 300; }
+
+/* Kopfzeile wie linyer.info */
+.tab {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 0;
+    background: #fff;
+    font-family: 'TXT', Arial, Helvetica, sans-serif;
+}
+.tab > * { flex: 1; display: flex; flex-direction: column; }
+.tab a { text-decoration: none; }
+.tab-mitte { align-items: center; letter-spacing: 2px; }
+.tab-mitte a { color: var(--rot); }
+.tab-rechts { text-align: right; align-items: flex-end; }
+
+main section { max-width: 1360px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+    padding: 96px 0 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+}
+.hero h1 {
+    margin: 0;
+    font-size: clamp(36px, 5.4vw, 76px);
+    line-height: 1.1;
+    max-width: 1000px;
+}
+.hero p { margin: 0; max-width: 560px; color: var(--grau); }
+.hero img { width: 100%; max-width: 880px; height: auto; margin-top: 32px; }
+
+.knappar { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.knapp {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    border: 1px solid var(--text);
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.knapp:hover { border-color: var(--rot); color: var(--rot); }
+.knapp-text { border-color: transparent; text-decoration: underline; }
+
+.bildtext { margin: 0; font-size: 13px; letter-spacing: 1px; color: var(--grau); }
+
+/* Abschnittstitel */
+.rubrik {
+    margin: 0 0 32px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--rot);
+    text-align: center;
+    letter-spacing: 2px;
+}
+.avsnitt { padding-top: 128px; }
+
+/* Pakete */
+.paket {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    border-top: 1px solid var(--text);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.paket li {
+    padding: 24px 24px 32px;
+    border-bottom: 1px solid var(--text);
+    border-left: 1px solid var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.paket li:first-child { border-left: 0; padding-left: 0; }
+.paket li:last-child { padding-right: 0; }
+.paket h3 { margin: 0; font-size: 24px; }
+.paket p { margin: 0; color: var(--grau); }
+.paket .pris { margin-top: auto; font-size: 20px; font-weight: 600; color: var(--text); }
+.paket .moms { display: block; font-size: 13px; font-weight: 400; color: var(--grau); }
+.nr { font-size: 14px; color: var(--grau); }
+
+/* Ablauf */
+.steg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 48px;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.steg li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.steg .siffra { font-size: 56px; font-weight: 300; line-height: 1; }
+.steg h3 { margin: 0; font-size: 20px; }
+.steg p { margin: 0; color: var(--grau); max-width: 320px; }
+
+/* Referenz */
+.referens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2vw;
+    align-items: center;
+}
+.referens img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.referens img.plan { object-fit: contain; }
+.referens + .bildtext { margin-top: 16px; text-align: center; }
+
+/* Formular */
+.kontakt { max-width: 640px; }
+form { display: flex; flex-direction: column; gap: 16px; }
+form h2 { margin: 0; font-size: 28px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+input, select, textarea { font: inherit; color: var(--text); }
+input, select {
+    border: 0;
+    border-bottom: 1px solid var(--text);
+    border-radius: 0;
+    padding: 8px 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    background: #fff;
+}
+textarea { border: 1px solid var(--text); border-radius: 0; padding: 8px; }
+input:focus, select:focus, textarea:focus, .knapp:focus-visible, a:focus-visible {
+    outline: 1px solid var(--rot);
+    outline-offset: 2px;
+}
+form .knapp { align-self: flex-start; }
+.hinweis { margin: 0; font-size: 14px; color: var(--grau); }
+
+/* Fuss */
+footer {
+    max-width: 1360px;
+    margin: 128px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--text);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+}
+
+/* Handy */
+@media (max-width: 700px) {
+    body { padding: 0 20px 48px; }
+    .tab { font-size: 14px; }
+    .hero { padding-top: 56px; }
+    .avsnitt { padding-top: 80px; }
+    .paket li, .paket li:first-child, .paket li:last-child { border-left: 0; padding-left: 0; padding-right: 0; }
+}
