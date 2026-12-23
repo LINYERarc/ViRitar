@@ -102,10 +102,14 @@
     </section>
 
     <section id="kontakt" class="avsnitt kontakt">
-        <form id="forfragan">
+        <form id="forfragan" action="https://api.web3forms.com/submit" method="POST">
             <h2>Be om fast pris</h2>
+            <input type="hidden" name="access_key" value="41052f78-d711-4712-94f0-49395c59a431">
+            <input type="hidden" name="subject" value="Ny förfrågan via viritar.se">
+            <input type="hidden" name="from_name" value="viritar.se">
+            <input type="checkbox" name="botcheck" class="dold" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label>Namn<input type="text" name="namn" autocomplete="name" required></label>
-            <label>E-post<input type="email" name="epost" autocomplete="email" required></label>
+            <label>E-post<input type="email" name="email" autocomplete="email" required></label>
             <label>Fastighetens adress eller beteckning<input type="text" name="adress" required></label>
             <label>Tjänst
                 <select name="tjanst">
@@ -118,31 +122,45 @@
             </label>
             <label>Vad vill du göra?<textarea name="beskrivning" rows="4"></textarea></label>
             <button type="submit" class="knapp">SKICKA</button>
-            <p class="hinweis">Formuläret öppnar ditt e-postprogram med uppgifterna ifyllda. Du kan också skriva direkt till <a href="mailto:hej@viritar.se">hej@viritar.se</a>.</p>
+            <p class="status" role="status" aria-live="polite"></p>
+            <p class="hinweis">Vi använder dina uppgifter bara för att svara på din förfrågan. Läs mer i vår <a href="integritet.html">integritetspolicy</a>. Du kan också skriva direkt till <a href="mailto:hej@viritar.se">hej@viritar.se</a>.</p>
         </form>
     </section>
 
 </main>
 
 <footer>
-    <span>VIRITAR · <a href="mailto:hej@viritar.se">hej@viritar.se</a></span>
+    <span>VIRITAR · <a href="mailto:hej@viritar.se">hej@viritar.se</a> · <a href="integritet.html">Integritetspolicy</a></span>
     <span>Större projekt? Vi är också <a href="https://linyer.info">Linyer Arkitektur</a>.</span>
 </footer>
 
 <script>
-    // Anfrage ohne Server: öffnet eine fertige E-Mail an hej@viritar.se
-    document.getElementById('forfragan').addEventListener('submit', function (e) {
+    // Formular über Web3Forms senden, ohne Mailprogramm
+    var form = document.getElementById('forfragan');
+    var status = form.querySelector('.status');
+    var knapp = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var f = e.target;
-        var amne = 'Förfrågan: ' + f.tjanst.value + ' – ' + f.adress.value;
-        var text =
-            'Namn: ' + f.namn.value + '\n' +
-            'E-post: ' + f.epost.value + '\n' +
-            'Adress/fastighet: ' + f.adress.value + '\n' +
-            'Tjänst: ' + f.tjanst.value + '\n\n' +
-            f.beskrivning.value;
-        window.location.href = 'mailto:hej@viritar.se?subject=' +
-            encodeURIComponent(amne) + '&body=' + encodeURIComponent(text);
+        knapp.disabled = true;
+        status.textContent = 'Skickar …';
+        fetch(form.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(form)
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (svar) {
+            if (svar.success) {
+                form.reset();
+                status.textContent = 'Tack! Vi hör av oss inom två arbetsdagar.';
+            } else {
+                throw new Error(svar.message);
+            }
+        })
+        .catch(function () {
+            status.textContent = 'Något gick fel. Skriv gärna direkt till hej@viritar.se.';
+        })
+        .finally(function () { knapp.disabled = false; });
     });
 </script>
 
