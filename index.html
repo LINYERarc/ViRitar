@@ -17,13 +17,19 @@
 
 <header class="tab">
     <div>
-        <a href="#kontakt">KONTAKT</a>
         <a href="mailto:hej@viritar.se">hej@viritar.se</a>
     </div>
     <div class="tab-mitte"><a href="#top" aria-label="VIRITAR, till början">VIRITAR</a></div>
     <div class="tab-rechts">
-        <a href="#tjanster">TJÄNSTER</a>
-        <a href="#referens">REFERENS</a>
+        <details class="meny">
+            <summary aria-label="Meny">+</summary>
+            <nav aria-label="Meny">
+                <a href="#tjanster">Tjänster</a>
+                <a href="#sa-gar-det-till">Så går det till</a>
+                <a href="#referens">Referens</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+        </details>
     </div>
 </header>
 
@@ -70,7 +76,7 @@
         </ul>
     </section>
 
-    <section class="avsnitt">
+    <section id="sa-gar-det-till" class="avsnitt">
         <h2 class="rubrik">SÅ GÅR DET TILL</h2>
         <ol class="steg">
             <li>
@@ -98,7 +104,7 @@
             <img class="plan" src="img/idre-plan2.png" width="1023" height="816" loading="lazy" alt="Planritning av övervåningen">
             <img src="img/idre-kok.jpg" width="1000" height="1400" loading="lazy" alt="Kök och matplats med timmerväggar">
         </div>
-        <p class="bildtext">HUS I IDRE FJÄLL · BYGGLOVSRITNINGAR, ENERGIBERÄKNING, DETALJER</p>
+        <p class="bildtext">HUS I IDRE FJÄLL</p>
     </section>
 
     <section id="kontakt" class="avsnitt kontakt">
@@ -131,7 +137,7 @@
 
 <footer>
     <span>VIRITAR · <a href="mailto:hej@viritar.se">hej@viritar.se</a> · <a href="integritet.html">Integritetspolicy</a></span>
-    <span>Större projekt? Vi är också <a href="https://linyer.info">Linyer Arkitektur</a>.</span>
+    <span>Större projekt? Vi är också <a href="https://linyer.info">LINYER Arkitektur</a>.</span>
 </footer>
 
 <script>
@@ -161,6 +167,17 @@
             status.textContent = 'Något gick fel. Skriv gärna direkt till hej@viritar.se.';
         })
         .finally(function () { knapp.disabled = false; });
+    });
+</script>
+
+<script>
+    // Menü schliessen nach Klick auf einen Link oder ausserhalb
+    var meny = document.querySelector('.meny');
+    meny.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { meny.open = false; });
+    });
+    document.addEventListener('click', function (e) {
+        if (meny.open && !meny.contains(e.target)) { meny.open = false; }
     });
 </script>
 

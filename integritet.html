@@ -14,13 +14,19 @@
 
 <header class="tab">
     <div>
-        <a href="index.html#kontakt">KONTAKT</a>
         <a href="mailto:hej@viritar.se">hej@viritar.se</a>
     </div>
-    <div class="tab-mitte"><a href="index.html" aria-label="VIRITAR, till startsidan">VIRITAR</a></div>
+    <div class="tab-mitte"><a href="index.html" aria-label="VIRITAR, till början">VIRITAR</a></div>
     <div class="tab-rechts">
-        <a href="index.html#tjanster">TJÄNSTER</a>
-        <a href="index.html#referens">REFERENS</a>
+        <details class="meny">
+            <summary aria-label="Meny">+</summary>
+            <nav aria-label="Meny">
+                <a href="index.html#tjanster">Tjänster</a>
+                <a href="index.html#sa-gar-det-till">Så går det till</a>
+                <a href="index.html#referens">Referens</a>
+                <a href="index.html#kontakt">Kontakt</a>
+            </nav>
+        </details>
     </div>
 </header>
 
@@ -57,6 +63,17 @@
     <span>VIRITAR · <a href="mailto:hej@viritar.se">hej@viritar.se</a></span>
     <span><a href="index.html">Till startsidan</a></span>
 </footer>
+
+<script>
+    // Menü schliessen nach Klick auf einen Link oder ausserhalb
+    var meny = document.querySelector('.meny');
+    meny.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { meny.open = false; });
+    });
+    document.addEventListener('click', function (e) {
+        if (meny.open && !meny.contains(e.target)) { meny.open = false; }
+    });
+</script>
 
 </body>
 </html>
