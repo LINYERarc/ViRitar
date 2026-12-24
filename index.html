@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&display=swap">
-    <link rel="stylesheet" href="index.css?v=3">
+    <link rel="stylesheet" href="index.css?v=4">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
             <nav aria-label="Meny">
                 <a href="#tjanster">Tjänster</a>
                 <a href="#sa-gar-det-till">Så går det till</a>
+                <a href="#vi-ar-arkitekter">Vi är arkitekter</a>
                 <a href="#referens">Referens</a>
                 <a href="#kontakt">Kontakt</a>
             </nav>
@@ -37,7 +38,7 @@
 
     <section class="hero">
         <h1>Vi ritar ditt bygglov – till fast pris.</h1>
-        <p>Bygglovsritningar, uppmätning och relationsritningar för villor, fritidshus och små tillbyggnader. Av arkitekter, med tydligt pris innan vi börjar.</p>
+        <p>Bygglovsritningar, uppmätning och relationsritningar för villor, fritidshus och tillbyggnader. Ritade av arkitekter, med fast pris innan vi börjar.</p>
         <div class="knappar">
             <a class="knapp" href="#kontakt">BE OM PRIS</a>
             <a class="knapp knapp-text" href="#tjanster">Se paketen</a>
@@ -53,27 +54,46 @@
                 <span class="nr">01</span>
                 <h3>Bygglovsritningar</h3>
                 <p>Plan, fasad, sektion och situationsplan, klara att lämna in till kommunen.</p>
-                <p class="pris">från 9 900 kr <span class="moms">exkl. moms</span></p>
+                <dl class="priser">
+                    <dt>Komplementbyggnad, garage</dt><dd>från 4 490 kr</dd>
+                    <dt>Tillbyggnad</dt><dd>från 9 900 kr</dd>
+                    <dt>Nytt hus, fritidshus</dt><dd>från 16 900 kr</dd>
+                </dl>
+                <span class="moms">inkl. moms</span>
             </li>
             <li>
                 <span class="nr">02</span>
-                <h3>Uppmätning</h3>
-                <p>Vi mäter upp huset på plats – underlaget för allt som kommer sedan.</p>
-                <p class="pris">från 14 900 kr <span class="moms">exkl. moms</span></p>
+                <h3>Uppmätning + relationsritningar</h3>
+                <p>Vi mäter upp huset på plats och ritar det som det står i dag – underlag för försäljning, försäkring eller nästa projekt.</p>
+                <p class="pris">från 8 900 kr <span class="moms">inkl. moms, villa upp till 150 m²</span></p>
             </li>
             <li>
                 <span class="nr">03</span>
-                <h3>Relationsritningar</h3>
-                <p>Rena ritningar av huset som det står i dag, för försäljning, försäkring eller nästa projekt.</p>
-                <p class="pris">från 9 900 kr <span class="moms">exkl. moms</span></p>
-            </li>
-            <li>
-                <span class="nr">04</span>
                 <h3>Förhandskoll</h3>
-                <p>Vad får du bygga på din tomt? Vi läser detaljplanen och svarar skriftligt.</p>
-                <p class="pris">från 4 900 kr <span class="moms">exkl. moms</span></p>
+                <p>Vad får du bygga på din tomt? Vi läser detaljplanen och svarar skriftligt. Beställer du sedan ritningar räknar vi av beloppet.</p>
+                <p class="pris">1 990 kr <span class="moms">inkl. moms</span></p>
             </li>
         </ul>
+        <div class="villkor">
+            <div>
+                <h3>Ingår</h3>
+                <ul>
+                    <li>Ritningar som PDF, klara för kommunen</li>
+                    <li>En omgång ändringar</li>
+                    <li>Hjälp med inlämning och svar på kommunens frågor</li>
+                    <li>Resor inom Stockholms län</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Ingår inte</h3>
+                <ul>
+                    <li>Kommunens bygglovsavgift och nybyggnadskarta</li>
+                    <li>Konstruktionsritningar och kontrollansvarig</li>
+                    <li>Fler ändringsomgångar (enligt överenskommelse)</li>
+                    <li>Resor utanför Stockholms län</li>
+                </ul>
+            </div>
+        </div>
     </section>
 
     <section id="sa-gar-det-till" class="avsnitt">
@@ -95,6 +115,12 @@
                 <p>Färdiga handlingar som PDF. Vi svarar på kommunens frågor om de har några.</p>
             </li>
         </ol>
+    </section>
+
+    <section id="vi-ar-arkitekter" class="avsnitt arkitekter">
+        <h2 class="rubrik">VI ÄR ARKITEKTER</h2>
+        <p class="ingress">Bakom Viritar står arkitekterna på LINYER Arkitektur. Vi ritar varje projekt själva – inga mallar och ingen automatik. Därför ser vi tidigt vad detaljplanen tillåter, var en tillbyggnad passar bäst och hur huset kan bli bättre, inte bara godkänt.</p>
+        <p class="ingress">Viritar är vårt sätt att göra den kunskapen tillgänglig för mindre projekt, till ett fast och lågt pris.</p>
     </section>
 
     <section id="referens" class="avsnitt">
@@ -119,9 +145,10 @@
             <label>Fastighetens adress eller beteckning<input type="text" name="adress" required></label>
             <label>Tjänst
                 <select name="tjanst">
-                    <option>Bygglovsritningar</option>
-                    <option>Uppmätning</option>
-                    <option>Relationsritningar</option>
+                    <option>Bygglovsritningar – komplementbyggnad, garage</option>
+                    <option>Bygglovsritningar – tillbyggnad</option>
+                    <option>Bygglovsritningar – nytt hus, fritidshus</option>
+                    <option>Uppmätning + relationsritningar</option>
                     <option>Förhandskoll</option>
                     <option>Vet inte än</option>
                 </select>

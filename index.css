@@ -148,6 +148,19 @@ main section { max-width: 1360px; margin: 0 auto; }
 .paket p { margin: 0; color: var(--grau); }
 .paket .pris { margin-top: auto; font-size: 20px; font-weight: 600; color: var(--text); }
 .paket .moms { display: block; font-size: 13px; font-weight: 400; color: var(--grau); }
+.priser { margin: auto 0 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
+.priser dt { color: var(--grau); }
+.priser dd { margin: 0; font-weight: 600; text-align: right; white-space: nowrap; }
+
+/* Ingår / ingår inte */
+.villkor { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; padding-top: 32px; }
+.villkor h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.villkor ul { margin: 0; padding-left: 18px; color: var(--grau); }
+.villkor li { margin: 4px 0; }
+
+/* Vi är arkitekter */
+.arkitekter { max-width: 760px; text-align: center; }
+.ingress { margin: 0 0 16px; font-size: 20px; font-weight: 300; line-height: 1.5; }
 .nr { font-size: 14px; color: var(--grau); }
 
 /* Ablauf */
