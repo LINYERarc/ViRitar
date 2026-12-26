@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&display=swap">
-    <link rel="stylesheet" href="index.css?v=5">
+    <link rel="stylesheet" href="index.css?v=6">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -290,6 +290,19 @@
     document.addEventListener('click', function (e) {
         if (meny.open && !meny.contains(e.target)) { meny.open = false; }
     });
+</script>
+
+<script>
+    // Kopfzeile beim Runterscrollen ausblenden, beim Hochscrollen wieder zeigen
+    var kopf = document.querySelector('header.tab');
+    var zuletzt = window.scrollY;
+    window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (Math.abs(y - zuletzt) < 5) return;
+        var runter = y > zuletzt && y > kopf.offsetHeight;
+        kopf.classList.toggle('versteckt', runter && !meny.open);
+        zuletzt = y;
+    }, { passive: true });
 </script>
 
 </body>
