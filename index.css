@@ -4,7 +4,7 @@
     --grau: #333;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -127,6 +127,8 @@ main section { max-width: 1360px; margin: 0 auto; }
     letter-spacing: 2px;
 }
 .avsnitt { padding-top: 128px; }
+/* Sprungziel: Untertitel oben bündig, nicht der Abstand darüber */
+.avsnitt[id] { scroll-margin-top: -128px; }
 
 /* Pakete */
 .paket {
@@ -239,6 +241,7 @@ footer {
     .tab { font-size: 14px; }
     .hero { padding-top: 56px; }
     .avsnitt { padding-top: 80px; }
+    .avsnitt[id] { scroll-margin-top: -80px; }
     .paket li, .paket li:first-child, .paket li:last-child { border-left: 0; padding-left: 0; padding-right: 0; }
 }
 
